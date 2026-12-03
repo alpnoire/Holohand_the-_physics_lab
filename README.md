@@ -1,41 +1,52 @@
 # HoloHand Physics Lab
 
-**A browser-based spatial interaction experiment where your empty hands manipulate a virtual 3D object.**
+**A webcam-powered 3D physics playground controlled entirely with your hands.**
 
-HoloHand uses a webcam and real-time hand tracking to let you grab, move, rotate, zoom and throw a virtual object without holding a physical controller or prop.
+HoloHand Physics Lab turns your webcam into a spatial input device. Use natural hand gestures to grab a virtual object, move it through a 3D scene, rotate it, zoom with both hands, and release it into a lightweight physics simulation.
+
+The project explores accessible, controller-free interaction using browser-based computer vision and real-time 3D graphics.
 
 ## Features
 
-- **Virtual pinch grip:** pinch thumb and index finger near the orb to grab it.
-- **Palm-follow movement:** move your hand and the orb follows its position.
-- **Wrist rotation:** twist your wrist to rotate the held object.
-- **Two-hand zoom:** move both hands apart to zoom in; bring them closer to zoom out.
-- **Physics:** gravity, release velocity, bouncing and floor boundaries.
-- **Mouse wheel zoom:** test object scaling without a webcam.
-- **Local processing:** camera frames and hand landmarks are processed in the browser. No backend or API key is required.
+- **Pinch-to-grab interaction:** bring your thumb and index finger together near the virtual object to pick it up.
+- **Hand-follow movement:** move your hand to move the grabbed object through the scene.
+- **Wrist rotation:** rotate your wrist while holding the object to change its orientation.
+- **Two-hand zoom:** spread both hands apart to zoom in and bring them together to zoom out.
+- **Physics-based release:** release the pinch to throw the object using its recent movement.
+- **Gravity and bouncing:** the object responds to gravity and scene boundaries.
+- **Mouse-wheel zoom:** explore the scene without a webcam.
+- **Local-first vision:** hand landmarks are processed in the browser. No backend or API key is needed.
 
-## Tech stack
+## Technology
 
-- JavaScript (ES modules)
-- Three.js for 3D rendering
-- MediaPipe Tasks Vision for hand landmark detection
-- Vite for local development and production builds
+| Component | Technology |
+| --- | --- |
+| Language | JavaScript, ES modules |
+| 3D rendering | Three.js |
+| Hand tracking | MediaPipe Tasks Vision |
+| Development server and build | Vite |
+| Runtime | Modern Chromium-based browser |
+
+## Requirements
+
+- Node.js 18 or newer
+- npm
+- Chrome or Microsoft Edge
+- Webcam for gesture interaction
+- A reasonably well-lit space with your hands visible
 
 ## Run locally
 
-Requirements: Node.js 18+ and a Chromium-based browser (Chrome or Edge).
-
 ```bash
-git clone https://github.com/alpnoire/HoloHand.git
-cd HoloHand
-git checkout physics-lab
+git clone https://github.com/alpnoire/holohand-physics-lab.git
+cd holohand-physics-lab
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite, allow camera access, and enter the physics lab. Camera access works on `localhost` or an HTTPS deployment.
+Open the local URL printed by Vite and allow camera access. Webcam access is available on `localhost` or an HTTPS origin.
 
-To create a production build:
+Create and preview a production build:
 
 ```bash
 npm run build
@@ -44,49 +55,60 @@ npm run preview
 
 ## Controls
 
-| Action | Gesture |
+| Action | Input |
 | --- | --- |
-| Grab the orb | Pinch thumb and index finger near it |
-| Move the orb | Move your pinched hand |
-| Rotate the orb | Twist your wrist while pinching |
+| Grab the object | Pinch thumb and index finger near it |
+| Move the object | Move the pinched hand |
+| Rotate the object | Twist your wrist while pinching |
 | Zoom in | Move both hands farther apart |
 | Zoom out | Bring both hands closer together |
-| Release / throw | Separate thumb and index finger |
-| Reset object | Press `R` |
-| Mouse zoom | Scroll the mouse wheel |
+| Throw / release | Separate thumb and index finger |
+| Reset the object | Press `R` |
+| Zoom without a camera | Scroll the mouse wheel |
 
 ## Project structure
 
 ```text
 src/
-  main.js           Application loop, hand input, zoom and UI
+  main.js           Application loop, hand input, zoom and interface
   handTracking.js   MediaPipe hand tracking
   gestureEngine.js  Landmark processing, pinch and wrist pose
-  physicsWorld.js   Three.js scene and virtual object physics
+  physicsWorld.js   Three.js scene and virtual-object physics
   styles.css        Interface styling
-public/
+public/             Static assets and MediaPipe runtime files
 scripts/
-index.html
+  setup.mjs         Asset setup used during installation
+index.html          Application entry point
 ```
 
-## Notes
+## How it works
 
-- Use even lighting and keep both hands fully inside the camera frame for two-hand zoom.
-- Pinch interaction is designed around relative thumb-index distance, so it does not depend on classifying a fully open palm.
-- Physics is a lightweight custom simulation intended for this interactive prototype, not a general-purpose rigid-body engine.
-- The camera feed and landmark processing stay on-device. MediaPipe assets may be downloaded during installation by the setup script.
+1. The browser requests access to the webcam.
+2. MediaPipe detects hand landmarks in each camera frame.
+3. The gesture engine derives pinch state, palm position and wrist orientation.
+4. The application maps those measurements into the 3D scene.
+5. The physics simulation updates the object's movement, gravity, release velocity and collisions.
+6. Three.js renders the scene in real time.
+
+Camera frames and hand landmark processing stay on the user's device. MediaPipe model/runtime assets may be downloaded during setup.
+
+## Tips and troubleshooting
+
+- Use even lighting and keep your hands fully visible inside the camera frame.
+- If pinch detection is unstable, move your hand slightly farther from the camera and avoid covering your fingertips.
+- Use `localhost` or HTTPS if the browser blocks webcam access.
+- Close other applications that may be using the webcam.
+- This is an experimental interactive physics playground, not a general-purpose rigid-body simulation engine.
 
 ## Roadmap
 
-- Improve depth-aware hand/object interaction.
+- Improve depth-aware hand and object interaction.
 - Add more virtual objects and material properties.
-- Upgrade to a dedicated rigid-body physics engine.
-- Add spatial experiments such as pendulums, collisions and particle systems.
+- Explore a dedicated rigid-body physics engine.
+- Add experiments such as pendulums, collisions and particle systems.
 
-## Credits
+## Credits and license
 
-The Physics Lab branch is a physics-focused rework of the original HoloHand prototype, originally credited to Tuba Khan in the project materials. This branch adds the virtual-object physics playground and interaction updates. Original attribution and the MIT license are retained.
+HoloHand Physics Lab is a physics-focused rework of the original HoloHand prototype. Original attribution to Tuba Khan and the MIT license are retained in the project materials.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+Released under the MIT License. See [LICENSE](LICENSE).
